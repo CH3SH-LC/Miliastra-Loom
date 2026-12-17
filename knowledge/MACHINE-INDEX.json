@@ -1,0 +1,3286 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "access-errors",
+      "title": "权限与文件锁排查",
+      "topic": "关卡与文件",
+      "path": "entries/access-errors.md",
+      "summary": "先分清参数校验失败、路径不可写和文件正在使用。",
+      "questions": [
+        "写出被拒绝怎么办？",
+        "退出编辑后还是打不开文件？"
+      ],
+      "keywords": [
+        "拒绝访问",
+        "锁定",
+        "权限",
+        "文件占用",
+        "路径"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "error-triage",
+        "single-writer"
+      ]
+    },
+    {
+      "id": "activity-stages",
+      "title": "设计可中断的等待玩法",
+      "topic": "玩法与结算",
+      "path": "entries/activity-stages.md",
+      "summary": "把地点、玩家与当次会话关联，按空闲、等待、响应窗口、结算和复位逐步推进。",
+      "questions": [
+        "钓鱼怎么分阶段？",
+        "快速连续按会发两次奖吗？"
+      ],
+      "keywords": [
+        "等待",
+        "咬钩",
+        "钓鱼",
+        "收线",
+        "超时",
+        "奖励"
+      ],
+      "nodes": [
+        "79:20000",
+        "83:20000"
+      ],
+      "actions": [
+        "world.timer"
+      ],
+      "related": [
+        "client-widget",
+        "interaction-scope"
+      ]
+    },
+    {
+      "id": "asset-discovery",
+      "title": "从素材名定位实际能力",
+      "topic": "检索与验证",
+      "path": "entries/asset-discovery.md",
+      "summary": "先按目标效果选功能，再查可以支撑它的模型、模板与配置。",
+      "questions": [
+        "找到模型就能部署吗？",
+        "为什么有入口但参数不齐？"
+      ],
+      "keywords": [
+        "素材",
+        "功能目录",
+        "资产",
+        "模板",
+        "适用性"
+      ],
+      "nodes": [],
+      "actions": [
+        "world.assets"
+      ],
+      "related": [
+        "select-model",
+        "capability-scope",
+        "tool-discovery"
+      ]
+    },
+    {
+      "id": "attachments",
+      "title": "宿主装饰与独立物件",
+      "topic": "地形与布景",
+      "path": "entries/attachments.md",
+      "summary": "分类选择宿主附属外观、独立场景物件或一组可交互对象。",
+      "questions": [
+        "挂件能跟着主体走吗？",
+        "复制后出现两个模型怎么办？"
+      ],
+      "keywords": [
+        "装饰",
+        "模型",
+        "挂件",
+        "挂点",
+        "宿主",
+        "骨骼"
+      ],
+      "nodes": [],
+      "actions": [
+        "entity.socket",
+        "entity.appearance"
+      ],
+      "related": [
+        "select-model",
+        "fixed-follow"
+      ]
+    },
+    {
+      "id": "attack-feedback",
+      "title": "检查追击、出手与命中",
+      "topic": "造物与战斗",
+      "path": "entries/attack-feedback.md",
+      "summary": "把目标选择、运动、动作段、命中和生命差额按时间排开。",
+      "questions": [
+        "敌人已经锁定我，怎么没有攻击？",
+        "能看到挥击却没有扣血。"
+      ],
+      "keywords": [
+        "追击",
+        "出手",
+        "前摇",
+        "技能",
+        "攻击",
+        "伤害"
+      ],
+      "nodes": [
+        "376:20000",
+        "381:20000",
+        "610:20000",
+        "253:20000"
+      ],
+      "actions": [
+        "combat.creatureSkills",
+        "combat.creatureStrike"
+      ],
+      "related": [
+        "battle-observation",
+        "native-action",
+        "hit-layers"
+      ]
+    },
+    {
+      "id": "author-graph",
+      "title": "从事件创建逻辑图",
+      "topic": "节点与接口",
+      "path": "entries/author-graph.md",
+      "summary": "确定运行端、宿主和事件来源，再建立事件与动作之间的执行线。",
+      "questions": [
+        "节点连好了怎么挂到物件？",
+        "图为什么不在列表里？"
+      ],
+      "keywords": [
+        "建图",
+        "执行线",
+        "数据线",
+        "页签",
+        "挂载",
+        "宿主"
+      ],
+      "nodes": [],
+      "actions": [
+        "graph.create",
+        "logic.when",
+        "graph.mount"
+      ],
+      "related": [
+        "node-lookup",
+        "graph-roundtrip",
+        "graph-errors"
+      ]
+    },
+    {
+      "id": "bag-capacity",
+      "title": "容量、价值与扩容",
+      "topic": "背包与交易",
+      "path": "entries/bag-capacity.md",
+      "summary": "分清模板容量、堆叠限制、玩法允许携带量与当前玩家实际库存。",
+      "questions": [
+        "背包还有格子为什么放不下？",
+        "交货后能扩一格吗？"
+      ],
+      "keywords": [
+        "背包",
+        "容量",
+        "扩容",
+        "物品",
+        "价值",
+        "货币"
+      ],
+      "nodes": [
+        "690:20000",
+        "686:20000"
+      ],
+      "actions": [
+        "template.bagCapacity",
+        "template.valuedItem"
+      ],
+      "related": [
+        "inventory-owner",
+        "starting-money",
+        "interaction-scope"
+      ]
+    },
+    {
+      "id": "barter",
+      "title": "固定兑换与自选商店",
+      "topic": "背包与交易",
+      "path": "entries/barter.md",
+      "summary": "先判断玩家要一次固定兑换，还是带商品浏览、购买和收购的原生店铺。",
+      "questions": [
+        "按一下扣钱给货算商店吗？",
+        "如何只允许兑换一次？"
+      ],
+      "keywords": [
+        "兑换",
+        "购买",
+        "出售",
+        "商品",
+        "限购",
+        "票券"
+      ],
+      "nodes": [
+        "307:20000",
+        "690:20000",
+        "686:20000"
+      ],
+      "actions": [
+        "entity.options"
+      ],
+      "related": [
+        "cancel-order",
+        "shop-tables",
+        "shop-host"
+      ]
+    },
+    {
+      "id": "baseline-shape",
+      "title": "辨认空关和完整底稿",
+      "topic": "关卡与文件",
+      "path": "entries/baseline-shape.md",
+      "summary": "写出前核对模式及必要结构。缺少关键表时回到编辑器完整初始化，并取新的副本。",
+      "questions": [
+        "空白文件能直接加地形吗？",
+        "超限没有字段 42 是否损坏？"
+      ],
+      "keywords": [
+        "骨架",
+        "空关",
+        "模板表",
+        "页签",
+        "字典",
+        "基础"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "terrain-grid",
+        "graph-roundtrip",
+        "offline-build"
+      ]
+    },
+    {
+      "id": "battle-observation",
+      "title": "造物已生成却站着不动",
+      "topic": "造物与战斗",
+      "path": "entries/battle-observation.md",
+      "summary": "按场景实例追踪敌对关系、当前目标、入战状态和生命值。",
+      "questions": [
+        "两边敌对为什么不攻击？",
+        "怎么看是真打还是脚本减血？"
+      ],
+      "keywords": [
+        "造物",
+        "敌对",
+        "战斗",
+        "行为",
+        "感知",
+        "静止",
+        "攻击"
+      ],
+      "nodes": [
+        "614:20000",
+        "376:20000",
+        "610:20000",
+        "381:20000"
+      ],
+      "actions": [
+        "combat.threat"
+      ],
+      "related": [
+        "factions",
+        "detection-range",
+        "attack-feedback"
+      ]
+    },
+    {
+      "id": "battle-presets",
+      "title": "战斗预设的职责",
+      "topic": "职业与技能",
+      "path": "entries/battle-presets.md",
+      "summary": "沿玩家与职业、单位状态、技能、本地投射物、道具、特效器六类分别定位数据。",
+      "questions": [
+        "角色出生和复活在哪里改？",
+        "技能特效应该放哪儿？"
+      ],
+      "keywords": [
+        "预设",
+        "职业",
+        "复苏",
+        "技能",
+        "道具",
+        "特效器"
+      ],
+      "nodes": [
+        "285:20000",
+        "288:20000"
+      ],
+      "actions": [
+        "player.preset",
+        "career.experience"
+      ],
+      "related": [
+        "encounter-flow",
+        "skill-definition",
+        "timed-status"
+      ]
+    },
+    {
+      "id": "button-hit",
+      "title": "可见按钮与点击热区",
+      "topic": "交互与界面",
+      "path": "entries/button-hit.md",
+      "summary": "物件选项 307 与控件组事件 316 分别检查，先确定玩家真正点到了谁。",
+      "questions": [
+        "按交互键有效，屏幕按钮却点不了？",
+        "光标能移动但不触发。"
+      ],
+      "keywords": [
+        "控件",
+        "按钮",
+        "热区",
+        "光标",
+        "层级",
+        "点击",
+        "无响应"
+      ],
+      "nodes": [
+        "307:20000",
+        "316:20000"
+      ],
+      "actions": [
+        "ui.rect",
+        "ui.onButton",
+        "ui.cursorBox"
+      ],
+      "related": [
+        "readable-ui",
+        "proximity-menu",
+        "interaction-scope"
+      ]
+    },
+    {
+      "id": "camera-follow",
+      "title": "跟拍、目标切换与退出",
+      "topic": "移动与环境",
+      "path": "entries/camera-follow.md",
+      "summary": "先给本次播放指定玩家、有效目标和可恢复的原镜头。",
+      "questions": [
+        "镜头如何跟着移动物体？",
+        "物体消失后镜头还锁着怎么办？"
+      ],
+      "keywords": [
+        "跟拍",
+        "摄像机",
+        "过场",
+        "运镜",
+        "恢复"
+      ],
+      "nodes": [
+        "261:20000",
+        "818:20000",
+        "819:20000"
+      ],
+      "actions": [
+        "ui.followCamera",
+        "ui.resetCamera"
+      ],
+      "related": [
+        "camera-heading",
+        "interaction-scope"
+      ]
+    },
+    {
+      "id": "camera-heading",
+      "title": "调整并恢复玩家视角",
+      "topic": "移动与环境",
+      "path": "entries/camera-heading.md",
+      "summary": "先确认摄像机模式、初始朝向和参照地标，将视距、锁定和偏航分开。",
+      "questions": [
+        "镜头转反了怎么办？",
+        "如何给玩家看一眼远处再恢复？"
+      ],
+      "keywords": [
+        "镜头",
+        "拉远",
+        "左右",
+        "锁定",
+        "视角",
+        "方向"
+      ],
+      "nodes": [
+        "307:20000",
+        "261:20000"
+      ],
+      "actions": [
+        "camera.clone",
+        "camera.update",
+        "ui.resetCamera"
+      ],
+      "related": [
+        "camera-follow",
+        "interaction-scope"
+      ]
+    },
+    {
+      "id": "cancel-order",
+      "title": "多材料订单与错单回收",
+      "topic": "背包与交易",
+      "path": "entries/cancel-order.md",
+      "summary": "为每张订单保存所需物品、数量、接收者和完成状态，另存成品对应的实际消耗。",
+      "questions": [
+        "做错商品了能退料吗？",
+        "拿到凭证能当钱用吗？"
+      ],
+      "keywords": [
+        "订单",
+        "退料",
+        "合成",
+        "回收",
+        "配方",
+        "代币"
+      ],
+      "nodes": [
+        "690:20000",
+        "686:20000"
+      ],
+      "actions": [],
+      "related": [
+        "recipe-cost",
+        "barter",
+        "starting-money"
+      ]
+    },
+    {
+      "id": "capability-scope",
+      "title": "查清功能与工具限制",
+      "topic": "检索与验证",
+      "path": "entries/capability-scope.md",
+      "summary": "分别查看编辑器公开能力、可参考的文件结构、当前工具接受的输入和实际行为。",
+      "questions": [
+        "某项参数填不了，编辑器也不支持吗？",
+        "介绍里能做的脚本都能做吗？"
+      ],
+      "keywords": [
+        "手册",
+        "功能",
+        "支持",
+        "限制",
+        "接口",
+        "证据"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "asset-discovery",
+        "operation-guide"
+      ]
+    },
+    {
+      "id": "chain-objectives",
+      "title": "把多个系统串成一局",
+      "topic": "玩法与结算",
+      "path": "entries/chain-objectives.md",
+      "summary": "先定一条可完成的主线，再增加允许跳过的分支。",
+      "questions": [
+        "怎么安排采集、制造、交付和再开局？",
+        "流程中断怎样恢复？"
+      ],
+      "keywords": [
+        "经营",
+        "任务",
+        "分支",
+        "奖励",
+        "重开",
+        "依赖"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "game-loop",
+        "cancel-order",
+        "persistent-state"
+      ]
+    },
+    {
+      "id": "client-widget",
+      "title": "客户端脚本与交互控件",
+      "topic": "交互与界面",
+      "path": "entries/client-widget.md",
+      "summary": "客户端负责显示与输入，关键资格、计分和发奖由可核查的服务端逻辑决定。",
+      "questions": [
+        "自定义进度条怎么接到玩法？",
+        "客户端显示成功却没有发奖。"
+      ],
+      "keywords": [
+        "客户端",
+        "Lua",
+        "脚本",
+        "画布",
+        "光标",
+        "进度条"
+      ],
+      "nodes": [],
+      "actions": [
+        "ui.clientText",
+        "ui.lua.text",
+        "ui.lua.button"
+      ],
+      "related": [
+        "activity-stages",
+        "script-files",
+        "button-hit"
+      ]
+    },
+    {
+      "id": "collision-climb",
+      "title": "分别控制显隐、阻挡和攀爬",
+      "topic": "地形与布景",
+      "path": "entries/collision-climb.md",
+      "summary": "在同一目标上分开控制模型 308、原生碰撞 240、原生可攀爬性 241。",
+      "questions": [
+        "门消失了为什么还挡路？",
+        "能靠墙走但不许往上爬吗？"
+      ],
+      "keywords": [
+        "墙",
+        "门",
+        "隐形",
+        "碰撞",
+        "攀爬",
+        "穿过",
+        "阻挡"
+      ],
+      "nodes": [
+        "308:20000",
+        "240:20000",
+        "241:20000",
+        "242:20000",
+        "243:20000"
+      ],
+      "actions": [
+        "combat.extraCollision"
+      ],
+      "related": [
+        "select-model",
+        "hit-layers"
+      ]
+    },
+    {
+      "id": "component-contract",
+      "title": "确认组件是否可用",
+      "topic": "节点与接口",
+      "path": "entries/component-contract.md",
+      "summary": "先核对组件组、类型号、正文及其外部依赖。",
+      "questions": [
+        "能读到组件就能新建吗？",
+        "同种组件可以直接复制吗？"
+      ],
+      "keywords": [
+        "组件",
+        "组别",
+        "类型",
+        "正文",
+        "依赖"
+      ],
+      "nodes": [],
+      "actions": [
+        "component.copy"
+      ],
+      "related": [
+        "proximity-menu",
+        "inventory-owner",
+        "deploy-creature"
+      ]
+    },
+    {
+      "id": "cooldown",
+      "title": "冷却、连按与多段动作",
+      "topic": "职业与技能",
+      "path": "entries/cooldown.md",
+      "summary": "冷却绑定真实技能及使用者，从成功发动时开始计算。",
+      "questions": [
+        "翻滚用完三秒后才能再放怎么做？",
+        "冷却填了还可以连按。"
+      ],
+      "keywords": [
+        "技能",
+        "间隔",
+        "冷却",
+        "翻滚",
+        "按键",
+        "连按",
+        "多段"
+      ],
+      "nodes": [
+        "739:20000",
+        "395:20000",
+        "398:20000"
+      ],
+      "actions": [
+        "combat.groupCooldown",
+        "skill.action"
+      ],
+      "related": [
+        "interruptions",
+        "skill-bar"
+      ]
+    },
+    {
+      "id": "coordinate-frames",
+      "title": "把格子换算成世界位置",
+      "topic": "地形与布景",
+      "path": "entries/coordinate-frames.md",
+      "summary": "分别测量地形原点、模型枢轴与角色站立面。",
+      "questions": [
+        "物件为什么飘在地面上？",
+        "一格有多宽？"
+      ],
+      "keywords": [
+        "格距",
+        "海拔",
+        "层高",
+        "枢轴",
+        "原点",
+        "旋转"
+      ],
+      "nodes": [],
+      "actions": [
+        "terrain.translate",
+        "entity.transform"
+      ],
+      "related": [
+        "terrain-grid",
+        "measure-clearance",
+        "object-transforms"
+      ]
+    },
+    {
+      "id": "counterexamples",
+      "title": "用反例验证排错结论",
+      "topic": "检索与验证",
+      "path": "entries/counterexamples.md",
+      "summary": "对照件只改变一个条件，保持版本、目标和输入相同。",
+      "questions": [
+        "如何知道检查真能发现问题？",
+        "画面变了就算成功吗？"
+      ],
+      "keywords": [
+        "反例",
+        "误报",
+        "对照",
+        "漏报",
+        "预期",
+        "证据"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "evidence-levels",
+        "playtest-plan"
+      ]
+    },
+    {
+      "id": "coverage-units",
+      "title": "节点定义、变体与使用条件",
+      "topic": "节点与接口",
+      "path": "entries/coverage-units.md",
+      "summary": "以定义号统计功能身份，以定义号和图种的组合统计可选变体。",
+      "questions": [
+        "同名节点为什么有多个记录？",
+        "收录数量就是验证数量吗？"
+      ],
+      "keywords": [
+        "覆盖",
+        "数量",
+        "定义",
+        "变体",
+        "图种",
+        "证据"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "node-lookup",
+        "node-reliability"
+      ]
+    },
+    {
+      "id": "craft-and-install",
+      "title": "材料合成与安装",
+      "topic": "背包与交易",
+      "path": "entries/craft-and-install.md",
+      "summary": "确认配方、背包持有人、所需数量和目标容器剩余空间。",
+      "questions": [
+        "三块矿换一把剑如何防止扣错？",
+        "装上新组件后怎样启动？"
+      ],
+      "keywords": [
+        "铁匠铺",
+        "矿石",
+        "锻造",
+        "合成",
+        "材料",
+        "安装"
+      ],
+      "nodes": [
+        "690:20000",
+        "686:20000"
+      ],
+      "actions": [],
+      "related": [
+        "recipe-cost",
+        "inventory-owner"
+      ]
+    },
+    {
+      "id": "delayed-trail",
+      "title": "延迟跟随与真实到达",
+      "topic": "移动与环境",
+      "path": "entries/delayed-trail.md",
+      "summary": "定频记录玩家位置，用循环队列给追随物发送较早的目标点。",
+      "questions": [
+        "如何让物件沿脚印追过来？",
+        "角色到了但目标还在路上怎么办？"
+      ],
+      "keywords": [
+        "拖尾",
+        "轨迹",
+        "延迟",
+        "跟随",
+        "终点",
+        "开门"
+      ],
+      "nodes": [
+        "99:20000",
+        "79:20000",
+        "83:20000"
+      ],
+      "actions": [],
+      "related": [
+        "smooth-motion",
+        "fixed-follow"
+      ]
+    },
+    {
+      "id": "deploy-creature",
+      "title": "元件预览与场景部署",
+      "topic": "造物与战斗",
+      "path": "entries/deploy-creature.md",
+      "summary": "预览可用于配置原型，要在地图上出现还需部署实例或有可达的生成动作。",
+      "questions": [
+        "元件库里有敌人，进场为什么看不见？",
+        "怎样放到地图上？"
+      ],
+      "keywords": [
+        "造物",
+        "出生",
+        "预览",
+        "部署",
+        "场景",
+        "模板"
+      ],
+      "nodes": [
+        "252:20000"
+      ],
+      "actions": [
+        "creature.place",
+        "creature.deploy"
+      ],
+      "related": [
+        "library-panels",
+        "factions"
+      ]
+    },
+    {
+      "id": "deployment-budget",
+      "title": "按区域控制运行规模",
+      "topic": "检索与验证",
+      "path": "entries/deployment-budget.md",
+      "summary": "按同时需要运行的区域分组，保留始终存在的入口、出生支撑和核心状态。",
+      "questions": [
+        "很多东西一开局就加载，怎样分批出现？",
+        "上传成功却提示资产过多。"
+      ],
+      "keywords": [
+        "实体布设组",
+        "按需加载",
+        "动态实例",
+        "资源",
+        "峰值",
+        "分区"
+      ],
+      "nodes": [],
+      "actions": [
+        "world.loadDeploy",
+        "world.load"
+      ],
+      "related": [
+        "load-budget",
+        "scenery-visibility",
+        "chain-objectives"
+      ]
+    },
+    {
+      "id": "detection-range",
+      "title": "敌人看不见近处玩家",
+      "topic": "造物与战斗",
+      "path": "entries/detection-range.md",
+      "summary": "同时检查阵营、感知距离、可攻击对象和自主行为。",
+      "questions": [
+        "走到敌人脸上也不追我？",
+        "感知距离在哪里调？"
+      ],
+      "keywords": [
+        "感知",
+        "警戒",
+        "索敌",
+        "距离",
+        "仇恨",
+        "脱战"
+      ],
+      "nodes": [
+        "376:20000",
+        "610:20000",
+        "614:20000"
+      ],
+      "actions": [
+        "combat.threat"
+      ],
+      "related": [
+        "factions",
+        "patrol",
+        "attack-feedback"
+      ]
+    },
+    {
+      "id": "encounter-flow",
+      "title": "角色成长与战斗奖励",
+      "topic": "职业与技能",
+      "path": "entries/encounter-flow.md",
+      "summary": "分开检查职业初值、局内实际属性、敌人行为和奖励归属。",
+      "questions": [
+        "职业数值配了，为什么进战没变化？",
+        "打赢后奖励该发给谁？"
+      ],
+      "keywords": [
+        "职业",
+        "遭遇",
+        "经验",
+        "奖励",
+        "击杀"
+      ],
+      "nodes": [],
+      "actions": [
+        "player.preset",
+        "career.experience"
+      ],
+      "related": [
+        "stamina-limits",
+        "team-combat",
+        "factions"
+      ]
+    },
+    {
+      "id": "entry-points",
+      "title": "从自己的关卡开始",
+      "topic": "关卡与文件",
+      "path": "entries/entry-points.md",
+      "summary": "先在编辑器完成一次可正常打开的保存，退出该关卡编辑，再取一份离线工作副本。",
+      "questions": [
+        "我只有一个空白关卡，先做什么？",
+        "能直接改游戏目录吗？"
+      ],
+      "keywords": [
+        "入门",
+        "超限",
+        "副本",
+        "工程",
+        "另存"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "baseline-shape",
+        "readback",
+        "version-boundaries"
+      ]
+    },
+    {
+      "id": "equipment-events",
+      "title": "穿戴事件没有驱动场景变化",
+      "topic": "背包与交易",
+      "path": "entries/equipment-events.md",
+      "summary": "核对装备事件是否挂在允许的道具图上，避免把角色图当作道具图。",
+      "questions": [
+        "装备已经穿上，标志怎么还不亮？",
+        "如何判断某个槽实际上装备了什么？"
+      ],
+      "keywords": [
+        "装备",
+        "槽位",
+        "穿戴",
+        "卸下",
+        "事件",
+        "宿主"
+      ],
+      "nodes": [
+        "694:20000",
+        "695:20000",
+        "696:20000",
+        "723:20000",
+        "792:20000",
+        "749:20000"
+      ],
+      "actions": [
+        "equipment.loadout"
+      ],
+      "related": [
+        "loot-equipment",
+        "id-types"
+      ]
+    },
+    {
+      "id": "error-triage",
+      "title": "从报错定位失败阶段",
+      "topic": "关卡与文件",
+      "path": "entries/error-triage.md",
+      "summary": "先隔离出错副本，记录失败发生在生成、打开、重存、上传还是进场。",
+      "questions": [
+        "关卡打开卡住怎么办？",
+        "拒绝访问后能再试吗？"
+      ],
+      "keywords": [
+        "打不开",
+        "卡死",
+        "错误",
+        "权限",
+        "无法保存"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "access-errors",
+        "baseline-shape",
+        "graph-errors"
+      ]
+    },
+    {
+      "id": "evidence-levels",
+      "title": "界定可以声称的验证结果",
+      "topic": "检索与验证",
+      "path": "entries/evidence-levels.md",
+      "summary": "把可见配置、文件读回、成功加载和行为触发分开记录。",
+      "questions": [
+        "离线回放算实测吗？",
+        "能打开算玩法可用吗？"
+      ],
+      "keywords": [
+        "实机",
+        "回存",
+        "触发",
+        "日志",
+        "可信度",
+        "证据"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "counterexamples",
+        "playtest-plan",
+        "failure-review"
+      ]
+    },
+    {
+      "id": "factions",
+      "title": "检查双方的敌友关系",
+      "topic": "造物与战斗",
+      "path": "entries/factions.md",
+      "summary": "按场景实例确认各自阵营和继承来源，再分别查询双方看待对方的关系。",
+      "questions": [
+        "两支队伍为什么互不攻击？",
+        "能防止误伤队友吗？"
+      ],
+      "keywords": [
+        "阵营",
+        "友方",
+        "敌对",
+        "互打",
+        "误伤",
+        "队友"
+      ],
+      "nodes": [
+        "249:20000",
+        "250:20000",
+        "614:20000"
+      ],
+      "actions": [
+        "creature.faction"
+      ],
+      "related": [
+        "deploy-creature",
+        "detection-range"
+      ]
+    },
+    {
+      "id": "failure-review",
+      "title": "失败后选择有效复查",
+      "topic": "检索与验证",
+      "path": "entries/failure-review.md",
+      "summary": "先列出几个可能原因，优先做能排除多个解释的一步。",
+      "questions": [
+        "哪些问题靠文件就能定位？",
+        "如何安排下一次验证？"
+      ],
+      "keywords": [
+        "回存",
+        "故障",
+        "复现",
+        "复查",
+        "风险",
+        "失败"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "counterexamples",
+        "evidence-levels",
+        "playtest-plan"
+      ]
+    },
+    {
+      "id": "fixed-follow",
+      "title": "固定挂件与追踪速度",
+      "topic": "移动与环境",
+      "path": "entries/fixed-follow.md",
+      "summary": "需要固定相对位置时优先查吸附跟随，定速追赶受目标速度和转弯影响。",
+      "questions": [
+        "船动起来后物件落在后面怎么办？",
+        "怎样保持相对位置？"
+      ],
+      "keywords": [
+        "船头",
+        "吸附",
+        "跟随",
+        "偏移",
+        "旋转",
+        "追踪",
+        "挂点"
+      ],
+      "nodes": [
+        "668:20000"
+      ],
+      "actions": [
+        "entity.socket"
+      ],
+      "related": [
+        "attachments",
+        "smooth-motion",
+        "moving-platform"
+      ]
+    },
+    {
+      "id": "game-loop",
+      "title": "把玩法做成闭合流程",
+      "topic": "玩法与结算",
+      "path": "entries/game-loop.md",
+      "summary": "从玩家能开始的动作出发，写明触发条件、状态变化、反馈和下一次机会。",
+      "questions": [
+        "怎样从一句想法拆成具体操作？",
+        "怎么检查奖励有没有漏发？"
+      ],
+      "keywords": [
+        "玩法",
+        "任务",
+        "循环",
+        "分支",
+        "交易",
+        "反馈"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "recipe-cost",
+        "playtest-plan",
+        "interaction-scope"
+      ]
+    },
+    {
+      "id": "generic-ports",
+      "title": "泛型、默认值与常量",
+      "topic": "节点与接口",
+      "path": "entries/generic-ports.md",
+      "summary": "核对精确变体、值口编号、声明类型和已绑定类型。",
+      "questions": [
+        "为什么输入有值却连不上？",
+        "上游已连接还能覆盖常量吗？"
+      ],
+      "keywords": [
+        "泛型",
+        "动态",
+        "类型",
+        "默认值",
+        "连线"
+      ],
+      "nodes": [],
+      "actions": [
+        "graph.set_input"
+      ],
+      "related": [
+        "node-lookup",
+        "id-types",
+        "node-reliability"
+      ]
+    },
+    {
+      "id": "goal-score",
+      "title": "物件过线与队伍计分",
+      "topic": "玩法与结算",
+      "path": "entries/goal-score.md",
+      "summary": "区分发射者、移动物件、得分区与应得分的阵营。",
+      "questions": [
+        "每次进球只给红队一分怎么做？",
+        "球停在门里一直加分。"
+      ],
+      "keywords": [
+        "得分",
+        "进球",
+        "计分",
+        "区域",
+        "过线",
+        "判分",
+        "队伍"
+      ],
+      "nodes": [
+        "99:20000",
+        "249:20000",
+        "92:20000"
+      ],
+      "actions": [
+        "entity.triggerBox",
+        "world.rank"
+      ],
+      "related": [
+        "team-combat",
+        "interaction-scope"
+      ]
+    },
+    {
+      "id": "graph-errors",
+      "title": "追查设置错误、信号和价格字典",
+      "topic": "节点与接口",
+      "path": "entries/graph-errors.md",
+      "summary": "从图号和实例号找定义与端口，核对模式、输入、接线和动态声明。",
+      "questions": [
+        "节点设置错误，关联节点指哪个？",
+        "为什么收到结构体编号为零的提示？"
+      ],
+      "keywords": [
+        "报错",
+        "关联",
+        "输入",
+        "信号",
+        "字典",
+        "空键",
+        "丢点"
+      ],
+      "nodes": [
+        "300000:20000",
+        "300001:20000",
+        "704:20000",
+        "710:20000",
+        "720:20000",
+        "725:20000"
+      ],
+      "actions": [
+        "graph.signal"
+      ],
+      "related": [
+        "graph-roundtrip",
+        "id-types",
+        "shop-tables"
+      ]
+    },
+    {
+      "id": "graph-roundtrip",
+      "title": "回存后比对节点和边",
+      "topic": "节点与接口",
+      "path": "entries/graph-roundtrip.md",
+      "summary": "检查目录成员、图的实际内容、宿主图槽三处是否指向同一张图。",
+      "questions": [
+        "图有名字却没有内容？",
+        "保存后连线怎么少了？"
+      ],
+      "keywords": [
+        "空图",
+        "掉点",
+        "断线",
+        "保存",
+        "页签"
+      ],
+      "nodes": [],
+      "actions": [
+        "graph.mount",
+        "graph.unmount"
+      ],
+      "related": [
+        "author-graph",
+        "graph-errors"
+      ]
+    },
+    {
+      "id": "handoff",
+      "title": "从工程副本交付成果",
+      "topic": "关卡与文件",
+      "path": "entries/handoff.md",
+      "summary": "只改工作副本。交付前重新读取源文件，确认基线没有被其他编辑操作替换。",
+      "questions": [
+        "预演通过后如何交付？",
+        "为什么还要核对原件？"
+      ],
+      "keywords": [
+        "输出",
+        "交付",
+        "差异",
+        "授权",
+        "预演",
+        "只读"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "readback",
+        "rollback"
+      ]
+    },
+    {
+      "id": "hit-layers",
+      "title": "投射物穿过物件",
+      "topic": "造物与战斗",
+      "path": "entries/hit-layers.md",
+      "summary": "发射方检测层与目标提供的碰撞区必须匹配，再核对命中事件。",
+      "questions": [
+        "火球穿过木箱没造成伤害？",
+        "受击盒与物件碰撞有区别吗？"
+      ],
+      "keywords": [
+        "穿透",
+        "投射物",
+        "命中层",
+        "受击盒",
+        "物件碰撞"
+      ],
+      "nodes": [
+        "253:20000"
+      ],
+      "actions": [
+        "projectile.configure",
+        "projectile.receiver"
+      ],
+      "related": [
+        "collision-climb",
+        "projectile-lifetime"
+      ]
+    },
+    {
+      "id": "id-types",
+      "title": "分辨实体、模板与配置",
+      "topic": "节点与接口",
+      "path": "entries/id-types.md",
+      "summary": "先看输入端要求的业务类型，再决定如何表达数字。",
+      "questions": [
+        "为什么同一个数字在另一个口用不了？",
+        "按编号找对象与创建对象有什么区别？"
+      ],
+      "keywords": [
+        "实体引用",
+        "配置编号",
+        "元件",
+        "模板",
+        "标识符"
+      ],
+      "nodes": [
+        "75:20000",
+        "252:20000"
+      ],
+      "actions": [],
+      "related": [
+        "generic-ports",
+        "deploy-creature"
+      ]
+    },
+    {
+      "id": "identity",
+      "title": "另存文件、改标题和独立关卡",
+      "topic": "关卡与文件",
+      "path": "entries/identity.md",
+      "summary": "分开检查文件路径、内部名称、内部编号及外部列表登记。",
+      "questions": [
+        "改文件名就可以出现在关卡列表吗？",
+        "怎样避免关卡重号？"
+      ],
+      "keywords": [
+        "另存",
+        "改名",
+        "复制",
+        "编号",
+        "冲突",
+        "目录"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "locate-level",
+        "rollback",
+        "offline-build"
+      ]
+    },
+    {
+      "id": "input-feedback",
+      "title": "分开验证按键、资源与伤害",
+      "topic": "职业与技能",
+      "path": "entries/input-feedback.md",
+      "summary": "先确认输入来自原生动作槽、屏幕控件还是场景选项。",
+      "questions": [
+        "按攻击键没反应，点按钮却可以？",
+        "放技能耗能了但没打中。"
+      ],
+      "keywords": [
+        "技能键",
+        "能量",
+        "按键",
+        "普攻",
+        "充能",
+        "伤害"
+      ],
+      "nodes": [
+        "316:20000",
+        "307:20000"
+      ],
+      "actions": [
+        "combat.skillResource"
+      ],
+      "related": [
+        "skill-definition",
+        "skill-bar",
+        "cooldown"
+      ]
+    },
+    {
+      "id": "interaction-scope",
+      "title": "谁能操作、谁获得结果",
+      "topic": "交互与界面",
+      "path": "entries/interaction-scope.md",
+      "summary": "分别指定谁能发起、谁收到结果、状态在哪个范围共享、何时清除。",
+      "questions": [
+        "为什么一个人领了另一个人不能领？",
+        "离开后文字还在。"
+      ],
+      "keywords": [
+        "多人",
+        "玩家",
+        "状态",
+        "共享",
+        "重复领取",
+        "离开",
+        "清空"
+      ],
+      "nodes": [
+        "307:20000",
+        "316:20000",
+        "249:20000"
+      ],
+      "actions": [
+        "entity.variables"
+      ],
+      "related": [
+        "proximity-menu",
+        "inventory-owner",
+        "button-hit"
+      ]
+    },
+    {
+      "id": "interruptions",
+      "title": "普攻闪断与动作打断",
+      "topic": "职业与技能",
+      "path": "entries/interruptions.md",
+      "summary": "按输入、起手、有效段、收势分别找首次消失的环节。",
+      "questions": [
+        "普攻只闪一下怎样排查？",
+        "读条时被打断可以继续吗？"
+      ],
+      "keywords": [
+        "闪断",
+        "打断",
+        "前摇",
+        "施法",
+        "取消",
+        "动作"
+      ],
+      "nodes": [],
+      "actions": [
+        "skill.action"
+      ],
+      "related": [
+        "skill-definition",
+        "skill-roundtrip",
+        "cooldown"
+      ]
+    },
+    {
+      "id": "inventory-owner",
+      "title": "核对交付与背包归属",
+      "topic": "背包与交易",
+      "path": "entries/inventory-owner.md",
+      "summary": "先给目标角色配置可用背包，再从事件取得实际交互者，确认持有者。",
+      "questions": [
+        "领取物品后背包没有变化？",
+        "如何把奖励给真正按按钮的人？"
+      ],
+      "keywords": [
+        "背包",
+        "物品",
+        "交付",
+        "玩家",
+        "领取",
+        "库存"
+      ],
+      "nodes": [
+        "307:20000",
+        "690:20000",
+        "686:20000"
+      ],
+      "actions": [
+        "template.attachBackpack"
+      ],
+      "related": [
+        "recipe-cost",
+        "interaction-scope"
+      ]
+    },
+    {
+      "id": "launch-vs-pickup",
+      "title": "跳跃、弹射与收集判定",
+      "topic": "移动与环境",
+      "path": "entries/launch-vs-pickup.md",
+      "summary": "将进入范围、角色高度变化和奖励结算分别判定。",
+      "questions": [
+        "拿到物品说明跳板生效了吗？",
+        "踩上去没弹起来怎么办？"
+      ],
+      "keywords": [
+        "跳板",
+        "弹射",
+        "跳跃",
+        "拾取",
+        "半径",
+        "高度"
+      ],
+      "nodes": [
+        "99:20000",
+        "92:20000"
+      ],
+      "actions": [
+        "combat.pushRegion"
+      ],
+      "related": [
+        "activity-stages",
+        "fixed-follow"
+      ]
+    },
+    {
+      "id": "library-panels",
+      "title": "区分元件库的四类内容",
+      "topic": "地形与布景",
+      "path": "entries/library-panels.md",
+      "summary": "按静态或可交互物件、有行为的造物、掉落物、可复用元件组选择对应资产。",
+      "questions": [
+        "新建的是物件还是造物？",
+        "改一件会影响全部吗？"
+      ],
+      "keywords": [
+        "物件",
+        "造物",
+        "掉落物",
+        "元件组",
+        "实例",
+        "库"
+      ],
+      "nodes": [],
+      "actions": [
+        "library.object",
+        "library.deploy",
+        "template.clone"
+      ],
+      "related": [
+        "deploy-creature",
+        "linked-objects"
+      ]
+    },
+    {
+      "id": "lighting",
+      "title": "时钟与画面光照",
+      "topic": "移动与环境",
+      "path": "entries/lighting.md",
+      "summary": "分开观察时钟读数、玩法判定和当前玩家看到的光照。",
+      "questions": [
+        "时间已经走到晚上，天怎么还是亮的？",
+        "改了天空会影响计时吗？"
+      ],
+      "keywords": [
+        "天空",
+        "阴影",
+        "天色",
+        "环境",
+        "光照",
+        "昼夜"
+      ],
+      "nodes": [
+        "664:20000",
+        "665:20000",
+        "763:20000"
+      ],
+      "actions": [
+        "environment.bake"
+      ],
+      "related": [
+        "start-clock",
+        "camera-heading"
+      ]
+    },
+    {
+      "id": "linked-objects",
+      "title": "从已有物件派生和布设",
+      "topic": "地形与布景",
+      "path": "entries/linked-objects.md",
+      "summary": "先决定复制独立实例还是创建可长期复用的元件定义。",
+      "questions": [
+        "怎样保留原型再铺一排相同物件？",
+        "复制整排路灯到对面。"
+      ],
+      "keywords": [
+        "复制",
+        "克隆",
+        "布设",
+        "元件",
+        "关联",
+        "排列",
+        "路灯"
+      ],
+      "nodes": [],
+      "actions": [
+        "entity.copy",
+        "library.object",
+        "library.deploy"
+      ],
+      "related": [
+        "component-contract",
+        "load-budget",
+        "library-panels"
+      ]
+    },
+    {
+      "id": "load-budget",
+      "title": "从编辑限制查到运行负载",
+      "topic": "检索与验证",
+      "path": "entries/load-budget.md",
+      "summary": "把编辑对象上限、上传存储量、可见区域压力与开局运行开销分别测量。",
+      "questions": [
+        "为什么上传成功却进不了场？",
+        "放多少东西会卡？"
+      ],
+      "keywords": [
+        "总资产量过大",
+        "加载",
+        "卡顿",
+        "内存",
+        "负载",
+        "限制"
+      ],
+      "nodes": [],
+      "actions": [
+        "world.load",
+        "world.deploy"
+      ],
+      "related": [
+        "scenery-visibility",
+        "deployment-budget"
+      ]
+    },
+    {
+      "id": "locate-level",
+      "title": "辨认目标关卡",
+      "topic": "关卡与文件",
+      "path": "entries/locate-level.md",
+      "summary": "先从已授权的列表快照定位候选，再用关卡内容核对，保留重名项。",
+      "questions": [
+        "两个关卡同名怎么选？",
+        "地形编号可以当关卡编号吗？"
+      ],
+      "keywords": [
+        "同名",
+        "列表",
+        "登记",
+        "模式",
+        "临时档"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "identity",
+        "save-diff"
+      ]
+    },
+    {
+      "id": "loot-equipment",
+      "title": "掉落物、拾取与装备分层",
+      "topic": "背包与交易",
+      "path": "entries/loot-equipment.md",
+      "summary": "从掉落内容查到拾取人，再核对装备模板和槽位。",
+      "questions": [
+        "物品捡到了却不能穿？",
+        "为什么只有预览没有掉落？"
+      ],
+      "keywords": [
+        "掉落",
+        "拾取",
+        "装备",
+        "物品",
+        "类型",
+        "穿戴"
+      ],
+      "nodes": [
+        "723:20000",
+        "695:20000"
+      ],
+      "actions": [
+        "equipment.drop",
+        "equipment.loadout"
+      ],
+      "related": [
+        "inventory-owner",
+        "equipment-events"
+      ]
+    },
+    {
+      "id": "measure-clearance",
+      "title": "计算物体间的净距",
+      "topic": "地形与布景",
+      "path": "entries/measure-clearance.md",
+      "summary": "用变换后的实际轮廓估算间距，给角色与摄影机留出空间。",
+      "questions": [
+        "两物件会相撞吗？",
+        "桥下能否通行？"
+      ],
+      "keywords": [
+        "间距",
+        "尺寸",
+        "旋转",
+        "碰撞",
+        "净空"
+      ],
+      "nodes": [],
+      "actions": [
+        "entity.transform"
+      ],
+      "related": [
+        "coordinate-frames",
+        "select-model",
+        "collision-climb"
+      ]
+    },
+    {
+      "id": "moving-platform",
+      "title": "载具启动与抵达判定",
+      "topic": "移动与环境",
+      "path": "entries/moving-platform.md",
+      "summary": "把登乘检测、载具运动、乘客同步与抵达计分拆开。",
+      "questions": [
+        "站上木筏后怎么沿河道拐弯？",
+        "到终点前就加分了怎么办？"
+      ],
+      "keywords": [
+        "木筏",
+        "船",
+        "上车",
+        "载人",
+        "平台",
+        "抵达",
+        "路径"
+      ],
+      "nodes": [
+        "92:20000",
+        "99:20000",
+        "775:20000",
+        "89:20000"
+      ],
+      "actions": [
+        "entity.triggerBox",
+        "entity.attachMover"
+      ],
+      "related": [
+        "smooth-motion",
+        "fixed-follow"
+      ]
+    },
+    {
+      "id": "native-action",
+      "title": "确认动作槽与命中时点",
+      "topic": "职业与技能",
+      "path": "entries/native-action.md",
+      "summary": "从当前职业的地面槽追到技能配置、动作编号和实际命中事件。",
+      "questions": [
+        "挥剑有动作却没伤害？",
+        "地面攻击和技能图怎么对应？"
+      ],
+      "keywords": [
+        "战斗动作",
+        "地面技能",
+        "普攻",
+        "命中",
+        "时间轴"
+      ],
+      "nodes": [],
+      "actions": [
+        "career.bindGround",
+        "skill.hitGraph"
+      ],
+      "related": [
+        "skill-definition",
+        "interruptions",
+        "cooldown"
+      ]
+    },
+    {
+      "id": "native-entry",
+      "title": "先找到编辑器里的负责模块",
+      "topic": "检索与验证",
+      "path": "entries/native-entry.md",
+      "summary": "先确定配置由谁持有，再选需要的事件图。",
+      "questions": [
+        "该从元件库还是节点图开始？",
+        "哪里配置技能和复苏？"
+      ],
+      "keywords": [
+        "系统菜单",
+        "原生入口",
+        "元件",
+        "预设",
+        "模块"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "library-panels",
+        "battle-presets",
+        "shop-tables"
+      ]
+    },
+    {
+      "id": "node-lookup",
+      "title": "选择正确的图种与端口",
+      "topic": "节点与接口",
+      "path": "entries/node-lookup.md",
+      "summary": "按定义编号和图种一起定位。例如服务端选项事件的键可写为 307:20000。",
+      "questions": [
+        "找到两个同名节点用哪个？",
+        "输入的第一个口是哪个？"
+      ],
+      "keywords": [
+        "节点",
+        "图种",
+        "服务端",
+        "技能",
+        "过滤器",
+        "造物"
+      ],
+      "nodes": [
+        "307:20000"
+      ],
+      "actions": [
+        "graph.create"
+      ],
+      "related": [
+        "author-graph",
+        "generic-ports",
+        "coverage-units"
+      ]
+    },
+    {
+      "id": "node-reliability",
+      "title": "评估未经运行验证的节点",
+      "topic": "节点与接口",
+      "path": "entries/node-reliability.md",
+      "summary": "先标记变体所属模式、输入声明和证据范围，再检查实际可达性。",
+      "questions": [
+        "能写出就一定能用吗？",
+        "客户端图没有入口怎么办？"
+      ],
+      "keywords": [
+        "节点",
+        "可用性",
+        "证据",
+        "实测",
+        "条件",
+        "图种"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "node-lookup",
+        "generic-ports",
+        "graph-errors"
+      ]
+    },
+    {
+      "id": "object-transforms",
+      "title": "核对位移与旋转",
+      "topic": "地形与布景",
+      "path": "entries/object-transforms.md",
+      "summary": "保存的变换描述初态，运行位置需要用同一实例的后续观察来核实。",
+      "questions": [
+        "旗子歪了怎样转正又不挪底座？",
+        "同一实例怎么跟踪？"
+      ],
+      "keywords": [
+        "朝向",
+        "旋转",
+        "转方向",
+        "平移",
+        "底座",
+        "位置"
+      ],
+      "nodes": [],
+      "actions": [
+        "entity.transform"
+      ],
+      "related": [
+        "coordinate-frames",
+        "measure-clearance",
+        "smooth-motion"
+      ]
+    },
+    {
+      "id": "offline-build",
+      "title": "把改动放进新副本",
+      "topic": "关卡与文件",
+      "path": "entries/offline-build.md",
+      "summary": "在有权使用的完整副本上，先读身份、模式、资源和宿主，再计划操作。",
+      "questions": [
+        "如何同时改图和实体？",
+        "批处理失败会损坏底稿吗？"
+      ],
+      "keywords": [
+        "编译",
+        "预检",
+        "流程",
+        "关卡文件",
+        "基线"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "baseline-shape",
+        "identity",
+        "request-contract"
+      ]
+    },
+    {
+      "id": "operation-guide",
+      "title": "从手册选具体操作",
+      "topic": "节点与接口",
+      "path": "entries/operation-guide.md",
+      "summary": "从期望获得的产物倒推工具，先查操作参数和实现边界。",
+      "questions": [
+        "同一功能有多个操作怎么选？",
+        "脚本、配置表和关卡文件能互换吗？"
+      ],
+      "keywords": [
+        "手册",
+        "接口",
+        "章节",
+        "动作",
+        "请求",
+        "参数产物"
+      ],
+      "nodes": [],
+      "actions": [
+        "ui.localize"
+      ],
+      "related": [
+        "tool-discovery",
+        "request-contract"
+      ]
+    },
+    {
+      "id": "patrol",
+      "title": "从巡逻切换到战斗再返回",
+      "topic": "造物与战斗",
+      "path": "entries/patrol.md",
+      "summary": "给具有对应自主行为的造物配置巡逻目标、感知和交战逻辑。",
+      "questions": [
+        "怎么让守卫沿路走，看见人再追？",
+        "脱战后不回原处。"
+      ],
+      "keywords": [
+        "巡逻",
+        "守卫",
+        "路径",
+        "追击",
+        "返回",
+        "脱战"
+      ],
+      "nodes": [],
+      "actions": [
+        "combat.idleBehavior",
+        "combat.navigation"
+      ],
+      "related": [
+        "factions",
+        "detection-range"
+      ]
+    },
+    {
+      "id": "persistent-state",
+      "title": "区分单局变量与跨局进度",
+      "topic": "背包与交易",
+      "path": "entries/persistent-state.md",
+      "summary": "先区分当前回合的状态、本关玩家存档以及成就系统的累计条件。",
+      "questions": [
+        "退出重进后能保留收集进度吗？",
+        "成就和存档有什么区别？"
+      ],
+      "keywords": [
+        "成就",
+        "跨局",
+        "保存",
+        "进度",
+        "持久化",
+        "重进"
+      ],
+      "nodes": [],
+      "actions": [
+        "achievement.configure",
+        "combat.saveStructure",
+        "combat.saveInspect"
+      ],
+      "related": [
+        "trial-progress",
+        "interaction-scope"
+      ]
+    },
+    {
+      "id": "physical-prompts",
+      "title": "让物件看得见、够得着",
+      "topic": "地形与布景",
+      "path": "entries/physical-prompts.md",
+      "summary": "先看玩家从出生点出发的视野与道路，按角色身高调整模型和标记。",
+      "questions": [
+        "交互物放多大合适？",
+        "看得到却走不到旁边怎么办？"
+      ],
+      "keywords": [
+        "拾取",
+        "尺寸",
+        "可达性",
+        "遮挡",
+        "出生点"
+      ],
+      "nodes": [],
+      "actions": [
+        "entity.transform",
+        "entity.options"
+      ],
+      "related": [
+        "readable-ui",
+        "measure-clearance",
+        "proximity-menu"
+      ]
+    },
+    {
+      "id": "place-interactive",
+      "title": "放置可以操作的实体",
+      "topic": "地形与布景",
+      "path": "entries/place-interactive.md",
+      "summary": "需要交互时选择具有动态行为支持的原型，先核对目标模板。",
+      "questions": [
+        "看得到物件，走近却按不了？",
+        "怎么把摆件设成交互物？"
+      ],
+      "keywords": [
+        "动态",
+        "放置",
+        "创建",
+        "坐标",
+        "交互",
+        "物件"
+      ],
+      "nodes": [
+        "307:20000"
+      ],
+      "actions": [
+        "entity.place",
+        "entity.options"
+      ],
+      "related": [
+        "proximity-menu",
+        "physical-prompts",
+        "interaction-scope"
+      ]
+    },
+    {
+      "id": "plan-layout",
+      "title": "把平面草图换到三维场景",
+      "topic": "地形与布景",
+      "path": "entries/plan-layout.md",
+      "summary": "使用自绘草图，标出起点、朝向和至少两个不重合的定位点。",
+      "questions": [
+        "怎么照自己的草图搭地图？",
+        "地图左右被翻转了？"
+      ],
+      "keywords": [
+        "布局",
+        "地图",
+        "配准",
+        "缩放",
+        "像素",
+        "世界坐标"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "coordinate-frames",
+        "reference-assets"
+      ]
+    },
+    {
+      "id": "playtest-plan",
+      "title": "挑选有区分力的试玩步骤",
+      "topic": "检索与验证",
+      "path": "entries/playtest-plan.md",
+      "summary": "每个玩家可观察结果安排一个清晰的动作和一个能排除其他原因的对照。",
+      "questions": [
+        "哪些操作值得实测？",
+        "如何避免一遍遍测试同一动作？"
+      ],
+      "keywords": [
+        "试玩",
+        "采样",
+        "边界",
+        "操作",
+        "反馈"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "counterexamples",
+        "evidence-levels",
+        "failure-review"
+      ]
+    },
+    {
+      "id": "projectile-lifetime",
+      "title": "投射物从发射到回收",
+      "topic": "造物与战斗",
+      "path": "entries/projectile-lifetime.md",
+      "summary": "把发射动作绑定到实际技能通知，保留本次施法的来源和目标方向。",
+      "questions": [
+        "技能子弹怎么发射？",
+        "飞到终点后如何销毁？"
+      ],
+      "keywords": [
+        "投射物",
+        "飞行",
+        "速度",
+        "发射",
+        "碰撞",
+        "回收",
+        "超时"
+      ],
+      "nodes": [
+        "253:20000"
+      ],
+      "actions": [
+        "projectile.configure"
+      ],
+      "related": [
+        "hit-layers",
+        "attack-feedback"
+      ]
+    },
+    {
+      "id": "proximity-menu",
+      "title": "靠近物件弹出选项",
+      "topic": "交互与界面",
+      "path": "entries/proximity-menu.md",
+      "summary": "把选项组件加在可操作的动态物件上，在同一宿主监听选中事件。",
+      "questions": [
+        "和小贩说话能选择购买或者告辞吗？",
+        "走远以后不许再按怎么做？"
+      ],
+      "keywords": [
+        "交互",
+        "对话",
+        "选项卡",
+        "靠近",
+        "菜单",
+        "范围"
+      ],
+      "nodes": [
+        "307:20000"
+      ],
+      "actions": [
+        "entity.options",
+        "logic.when"
+      ],
+      "related": [
+        "shop-host",
+        "button-hit",
+        "interaction-scope"
+      ]
+    },
+    {
+      "id": "readable-ui",
+      "title": "让交互反馈容易看懂",
+      "topic": "交互与界面",
+      "path": "entries/readable-ui.md",
+      "summary": "标签写玩家可以执行的动作，将结果反馈放在对应目标附近。",
+      "questions": [
+        "提示出现了但不知道下一步去哪？",
+        "文本重开后很小？"
+      ],
+      "keywords": [
+        "中文",
+        "文本",
+        "提示",
+        "布局",
+        "字号",
+        "反馈"
+      ],
+      "nodes": [],
+      "actions": [
+        "ui.text",
+        "ui.text.create",
+        "ui.rect"
+      ],
+      "related": [
+        "physical-prompts",
+        "button-hit",
+        "interaction-scope"
+      ]
+    },
+    {
+      "id": "readback",
+      "title": "验证保存内容",
+      "topic": "关卡与文件",
+      "path": "entries/readback.md",
+      "summary": "先定义允许变化的字段和不得变化的对象，再从产物中独立读取。",
+      "questions": [
+        "工具说成功，重新打开没变？",
+        "怎样确认其他地方没动？"
+      ],
+      "keywords": [
+        "读回",
+        "字节",
+        "差分",
+        "备份",
+        "回执"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "evidence-levels",
+        "handoff",
+        "save-diff"
+      ]
+    },
+    {
+      "id": "recipe-cost",
+      "title": "配方消耗与失败退料",
+      "topic": "背包与交易",
+      "path": "entries/recipe-cost.md",
+      "summary": "将每种材料的配置编号和数量对应到当前玩家背包，同时核对成品的接收者。",
+      "questions": [
+        "烹饪一份菜要扣哪些原料？",
+        "材料不够会吞掉吗？"
+      ],
+      "keywords": [
+        "做饭",
+        "烹饪",
+        "烤制",
+        "材料",
+        "交易",
+        "配方"
+      ],
+      "nodes": [
+        "690:20000",
+        "686:20000"
+      ],
+      "actions": [],
+      "related": [
+        "inventory-owner",
+        "craft-and-install"
+      ]
+    },
+    {
+      "id": "reduce-terrain",
+      "title": "缩小场地与删除地块",
+      "topic": "地形与布景",
+      "path": "entries/reduce-terrain.md",
+      "summary": "先标记要保留的行走路径、复苏点、触发区与支撑物。",
+      "questions": [
+        "缩地图后出生点掉下去了？",
+        "删掉远处地块能减负吗？"
+      ],
+      "keywords": [
+        "裁剪",
+        "缩减",
+        "删除",
+        "地形",
+        "支撑",
+        "边界"
+      ],
+      "nodes": [],
+      "actions": [
+        "terrain.erase",
+        "level.extent"
+      ],
+      "related": [
+        "shape-ground",
+        "load-budget",
+        "world-bounds"
+      ]
+    },
+    {
+      "id": "reference-assets",
+      "title": "维护自有场景参照",
+      "topic": "地形与布景",
+      "path": "entries/reference-assets.md",
+      "summary": "只使用有权处理的素材，为每项测量保留来源、适用版本、单位和方法。",
+      "questions": [
+        "怎样整理自己的地图和模型尺寸？",
+        "两个来源给的大小不一致怎么办？"
+      ],
+      "keywords": [
+        "自绘",
+        "素材",
+        "参照",
+        "尺寸",
+        "比例",
+        "资源"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "select-model",
+        "plan-layout"
+      ]
+    },
+    {
+      "id": "request-contract",
+      "title": "组合请求与参数校验",
+      "topic": "节点与接口",
+      "path": "entries/request-contract.md",
+      "summary": "先查当前发行版支持的接口与必填字段，明确输出路径、输入基线和各步依赖。",
+      "questions": [
+        "怎样把创建和挂载串起来？",
+        "图页签参数填什么？"
+      ],
+      "keywords": [
+        "请求",
+        "参数",
+        "示例",
+        "批处理",
+        "新建图",
+        "页签"
+      ],
+      "nodes": [],
+      "actions": [
+        "logic.when",
+        "character.when",
+        "graph.mount"
+      ],
+      "related": [
+        "author-graph",
+        "offline-build",
+        "operation-guide"
+      ]
+    },
+    {
+      "id": "role-progression",
+      "title": "按职业推进任务与成长",
+      "topic": "职业与技能",
+      "path": "entries/role-progression.md",
+      "summary": "把当前职业、该职业成长、玩家共用进度和一次性奖励分开保存。",
+      "questions": [
+        "换职业后怎样保留进度？",
+        "角色升级就说明拿到指定经验了吗？"
+      ],
+      "keywords": [
+        "职业",
+        "成长",
+        "经验",
+        "等级",
+        "任务",
+        "进度"
+      ],
+      "nodes": [
+        "390:20000"
+      ],
+      "actions": [
+        "career.experience"
+      ],
+      "related": [
+        "encounter-flow",
+        "input-feedback",
+        "skill-bar"
+      ]
+    },
+    {
+      "id": "rollback",
+      "title": "备份与回退",
+      "topic": "关卡与文件",
+      "path": "entries/rollback.md",
+      "summary": "先界定操作范围，备份基线及相关登记快照，确保能独立读取。",
+      "questions": [
+        "发现修改不对怎样撤回？",
+        "能直接恢复旧文件吗？"
+      ],
+      "keywords": [
+        "保护档",
+        "恢复",
+        "备份",
+        "回滚",
+        "版本",
+        "冲突"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "handoff",
+        "save-diff"
+      ]
+    },
+    {
+      "id": "save-diff",
+      "title": "重存差异与冲突",
+      "topic": "关卡与文件",
+      "path": "entries/save-diff.md",
+      "summary": "比较差异发生在哪些结构，不按字节偏移硬套规则。",
+      "questions": [
+        "没有改内容，文件摘要为什么变了？",
+        "临时文件与主文件不一致怎么办？"
+      ],
+      "keywords": [
+        "历史记录",
+        "重存",
+        "主档",
+        "临时档",
+        "哈希",
+        "冲突"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "rollback",
+        "single-writer",
+        "save-race"
+      ]
+    },
+    {
+      "id": "save-race",
+      "title": "保存中断后辨别状态",
+      "topic": "关卡与文件",
+      "path": "entries/save-race.md",
+      "summary": "先查文件与回执指向同一目标，再判断是否需要重试。",
+      "questions": [
+        "提交超时是不是失败了？",
+        "副本和回执对不上怎么办？"
+      ],
+      "keywords": [
+        "保存中断",
+        "超时",
+        "重新保存",
+        "竞争",
+        "恢复"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "readback",
+        "access-errors",
+        "single-writer"
+      ]
+    },
+    {
+      "id": "scenery-visibility",
+      "title": "编辑器可见，试玩时消失",
+      "topic": "地形与布景",
+      "path": "entries/scenery-visibility.md",
+      "summary": "区分固定装饰和需要挂载行为的动态对象，先按位置复查缺失分布。",
+      "questions": [
+        "路边摆件进入游戏就不见了？",
+        "能否把所有东西改成静态？"
+      ],
+      "keywords": [
+        "静态",
+        "布景",
+        "缺失",
+        "加载",
+        "试玩",
+        "显隐"
+      ],
+      "nodes": [],
+      "actions": [
+        "entity.static"
+      ],
+      "related": [
+        "load-budget",
+        "world-bounds",
+        "attachments"
+      ]
+    },
+    {
+      "id": "script-files",
+      "title": "区分脚本工作区与关卡内容",
+      "topic": "关卡与文件",
+      "path": "entries/script-files.md",
+      "summary": "实验源码、工具日志、解包目录与玩家可见的关卡文件分开存放。",
+      "questions": [
+        "放脚本后为什么打不开了？",
+        "可以把中间文件放在游戏目录吗？"
+      ],
+      "keywords": [
+        "脚本",
+        "Lua",
+        "客户端",
+        "加载异常",
+        "路径"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "error-triage",
+        "client-widget"
+      ]
+    },
+    {
+      "id": "search-method",
+      "title": "用玩家表述查找功能",
+      "topic": "检索与验证",
+      "path": "entries/search-method.md",
+      "summary": "把需求拆成触发者、对象、动作和可见结果，先查症状，再查功能名。",
+      "questions": [
+        "搜索不到怎么办？",
+        "怎样把新发现写回知识库？"
+      ],
+      "keywords": [
+        "查词",
+        "文档",
+        "索引",
+        "搜索",
+        "提问",
+        "同义词"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "capability-scope",
+        "tool-discovery"
+      ]
+    },
+    {
+      "id": "select-model",
+      "title": "按尺寸选择物件",
+      "topic": "地形与布景",
+      "path": "entries/select-model.md",
+      "summary": "名称只能定位候选，按模板编号复查几何与组件。",
+      "questions": [
+        "搜索到相似模型，怎么知道放得下？",
+        "换外观会换碰撞吗？"
+      ],
+      "keywords": [
+        "模板",
+        "模型",
+        "尺寸",
+        "包围盒",
+        "贴图",
+        "碰撞"
+      ],
+      "nodes": [],
+      "actions": [
+        "entity.appearance",
+        "entity.transform"
+      ],
+      "related": [
+        "measure-clearance",
+        "collision-climb"
+      ]
+    },
+    {
+      "id": "shape-ground",
+      "title": "改高度、材质与水面",
+      "topic": "地形与布景",
+      "path": "entries/shape-ground.md",
+      "summary": "选窄带目标格，把高程修改与加水分成两次可核对的变更。",
+      "questions": [
+        "稻田边怎么挖一条有水的小沟？",
+        "升高地面后物件埋住了。"
+      ],
+      "keywords": [
+        "地形",
+        "小沟",
+        "河道",
+        "降低",
+        "水体",
+        "材质",
+        "高度"
+      ],
+      "nodes": [],
+      "actions": [
+        "terrain.paint"
+      ],
+      "related": [
+        "terrain-grid",
+        "reduce-terrain",
+        "fixed-follow"
+      ]
+    },
+    {
+      "id": "shop-host",
+      "title": "把商店挂到场景实体",
+      "topic": "背包与交易",
+      "path": "entries/shop-host.md",
+      "summary": "将店铺组件挂在实际场景对象上，记住承载店铺的实体与装饰角色可能不同。",
+      "questions": [
+        "有掌柜却打不开店？",
+        "开店节点找谁？"
+      ],
+      "keywords": [
+        "商贩",
+        "小贩",
+        "场景",
+        "摊位",
+        "店主",
+        "货架",
+        "开店"
+      ],
+      "nodes": [
+        "75:20000",
+        "702:20000",
+        "307:20000"
+      ],
+      "actions": [
+        "entity.attachShop",
+        "entity.options"
+      ],
+      "related": [
+        "proximity-menu",
+        "shop-tables",
+        "starting-money"
+      ]
+    },
+    {
+      "id": "shop-tables",
+      "title": "同时配置出售与收购",
+      "topic": "背包与交易",
+      "path": "entries/shop-tables.md",
+      "summary": "按店铺视角区分卖给玩家的出售表和从玩家手中买入的收购表。",
+      "questions": [
+        "玩家买东西也能卖东西给店主吗？",
+        "价格表该填什么？"
+      ],
+      "keywords": [
+        "商店",
+        "货架",
+        "出售",
+        "收购",
+        "货币",
+        "商品",
+        "价格"
+      ],
+      "nodes": [
+        "702:20000",
+        "704:20000",
+        "710:20000"
+      ],
+      "actions": [
+        "template.customShop",
+        "template.currency"
+      ],
+      "related": [
+        "starting-money",
+        "shop-host",
+        "graph-errors"
+      ]
+    },
+    {
+      "id": "single-writer",
+      "title": "防止并发覆盖",
+      "topic": "关卡与文件",
+      "path": "entries/single-writer.md",
+      "summary": "同一目标只安排一个最终写入者，其他人使用独立副本。",
+      "questions": [
+        "几个人能同时编辑同一份吗？",
+        "关卡列表为什么只差一点？"
+      ],
+      "keywords": [
+        "并发",
+        "写入者",
+        "快照",
+        "冲突",
+        "只读"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "handoff",
+        "rollback",
+        "save-diff"
+      ]
+    },
+    {
+      "id": "skill-bar",
+      "title": "核对授技和真实按键",
+      "topic": "职业与技能",
+      "path": "entries/skill-bar.md",
+      "summary": "分别检查默认职业配置、运行时角色槽位和界面投影。",
+      "questions": [
+        "如何给职业换招？",
+        "上面有技能名，右下角为什么没有按键？"
+      ],
+      "keywords": [
+        "授技",
+        "职业",
+        "槽位",
+        "普攻",
+        "E",
+        "Q",
+        "技能栏"
+      ],
+      "nodes": [
+        "398:20000",
+        "395:20000"
+      ],
+      "actions": [
+        "career.bindGround"
+      ],
+      "related": [
+        "input-feedback",
+        "interruptions",
+        "cooldown"
+      ]
+    },
+    {
+      "id": "skill-definition",
+      "title": "配置自定义技能与动作",
+      "topic": "职业与技能",
+      "path": "entries/skill-definition.md",
+      "summary": "先区分技能类型与输入槽位，再核对配置、动作轴和职业引用。",
+      "questions": [
+        "做了普通技能，为什么左键不能用？",
+        "技能动画怎么接？"
+      ],
+      "keywords": [
+        "角色",
+        "自定义",
+        "技能",
+        "动画",
+        "输入",
+        "冷却"
+      ],
+      "nodes": [],
+      "actions": [
+        "skill.createBlank",
+        "skill.action",
+        "career.bindGround"
+      ],
+      "related": [
+        "native-action",
+        "interruptions",
+        "skill-bar"
+      ]
+    },
+    {
+      "id": "skill-roundtrip",
+      "title": "重存后技能图标缺失",
+      "topic": "职业与技能",
+      "path": "entries/skill-roundtrip.md",
+      "summary": "先固定同一个职业、同一位在场角色以及同一操作平台。",
+      "questions": [
+        "地面槽有绑定却没图标？",
+        "重开后技能图看起来没了。"
+      ],
+      "keywords": [
+        "技能栏",
+        "图标",
+        "重存",
+        "地面槽",
+        "E键",
+        "Q键"
+      ],
+      "nodes": [
+        "398:20000"
+      ],
+      "actions": [
+        "career.bindGround"
+      ],
+      "related": [
+        "interruptions",
+        "skill-bar"
+      ]
+    },
+    {
+      "id": "sliding-puzzle",
+      "title": "检验滑行谜题的可解性",
+      "topic": "玩法与结算",
+      "path": "entries/sliding-puzzle.md",
+      "summary": "把可停下的格子作为状态，把每个允许方向看作一次操作。",
+      "questions": [
+        "走到障碍前才停的关卡怎样找最短路？",
+        "卡墙算一步吗？"
+      ],
+      "keywords": [
+        "迷宫",
+        "滑行",
+        "棋盘",
+        "最短路",
+        "解谜"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "undo-state",
+        "smooth-motion"
+      ]
+    },
+    {
+      "id": "smooth-motion",
+      "title": "沿路线移动与往返",
+      "topic": "移动与环境",
+      "path": "entries/smooth-motion.md",
+      "summary": "选择动态实体，为它配置基础运动器与轨迹，再接明确的启动事件。",
+      "questions": [
+        "小车要沿原路返回怎么做？",
+        "图里有移动节点，东西却不动。"
+      ],
+      "keywords": [
+        "运动器",
+        "轨迹",
+        "走位",
+        "转弯",
+        "速度",
+        "往返",
+        "路点"
+      ],
+      "nodes": [
+        "84:20000",
+        "85:20000",
+        "775:20000",
+        "89:20000"
+      ],
+      "actions": [
+        "entity.attachMover",
+        "path.create",
+        "path.update"
+      ],
+      "related": [
+        "object-transforms",
+        "moving-platform",
+        "fixed-follow"
+      ]
+    },
+    {
+      "id": "stamina-limits",
+      "title": "体力数值超限排查",
+      "topic": "职业与技能",
+      "path": "entries/stamina-limits.md",
+      "summary": "先定位实际报错的职业模板，核对基础体力和修改后的字段值。",
+      "questions": [
+        "最大体力报错时取哪个数字？",
+        "改职业后进不了关卡怎么办？"
+      ],
+      "keywords": [
+        "职业",
+        "模板",
+        "体力",
+        "上限",
+        "数值",
+        "校验"
+      ],
+      "nodes": [],
+      "actions": [
+        "combat.stats",
+        "player.preset"
+      ],
+      "related": [
+        "error-triage",
+        "encounter-flow"
+      ]
+    },
+    {
+      "id": "start-clock",
+      "title": "开场时刻、时间速度与天色",
+      "topic": "移动与环境",
+      "path": "entries/start-clock.md",
+      "summary": "在关卡实体创建事件 71 后用 665 设置浮点小时。下午两点半对应 14.5。",
+      "questions": [
+        "开局设成下午两点半怎么写？",
+        "怎样让夜晚的灯亮起来？"
+      ],
+      "keywords": [
+        "开场",
+        "初始化",
+        "时间",
+        "小时",
+        "天黑",
+        "灯光",
+        "走时"
+      ],
+      "nodes": [
+        "71:20000",
+        "664:20000",
+        "665:20000",
+        "666:20000",
+        "667:20000"
+      ],
+      "actions": [
+        "logic.when"
+      ],
+      "related": [
+        "lighting",
+        "author-graph"
+      ]
+    },
+    {
+      "id": "starting-money",
+      "title": "开局余额与交易对账",
+      "topic": "背包与交易",
+      "path": "entries/starting-money.md",
+      "summary": "定义货币后，确认角色使用的背包模板，并配置同一币种的初始金额。",
+      "questions": [
+        "每个人开局发钱在哪里配？",
+        "重新进游戏会重复领吗？"
+      ],
+      "keywords": [
+        "开局",
+        "零花钱",
+        "初始余额",
+        "币种",
+        "背包",
+        "限购"
+      ],
+      "nodes": [],
+      "actions": [
+        "template.attachBackpack",
+        "template.startCurrency",
+        "template.currency"
+      ],
+      "related": [
+        "inventory-owner",
+        "shop-tables",
+        "persistent-state"
+      ]
+    },
+    {
+      "id": "state-layers",
+      "title": "分清编辑、保存和发布",
+      "topic": "关卡与文件",
+      "path": "entries/state-layers.md",
+      "summary": "编辑器中看到的场景、磁盘文件、已发布版本分别取证。",
+      "questions": [
+        "编辑器里改过了，玩家为什么看不到？",
+        "预演会修改作品吗？"
+      ],
+      "keywords": [
+        "预演",
+        "临时状态",
+        "存盘",
+        "发布",
+        "版本"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "readback",
+        "handoff",
+        "trial-progress"
+      ]
+    },
+    {
+      "id": "status-target",
+      "title": "施加状态后没有回调",
+      "topic": "造物与战斗",
+      "path": "entries/status-target.md",
+      "summary": "用事件提供的角色作为施加对象，核对来源、配置与监听宿主。",
+      "questions": [
+        "加了状态为什么查不到？",
+        "点按钮的人和收到效果的人不一致。"
+      ],
+      "keywords": [
+        "状态",
+        "槽位",
+        "层数",
+        "回调",
+        "事件",
+        "对象"
+      ],
+      "nodes": [
+        "307:20000",
+        "297:20000",
+        "508:20000",
+        "748:20000",
+        "746:20000",
+        "300:20000",
+        "299:20000"
+      ],
+      "actions": [],
+      "related": [
+        "timed-status",
+        "interaction-scope"
+      ]
+    },
+    {
+      "id": "summon-reinforcements",
+      "title": "召唤与补充敌人",
+      "topic": "造物与战斗",
+      "path": "entries/summon-reinforcements.md",
+      "summary": "先登记这一波的实际存活实例与创建完成条件，避免开局空列表立即触发。",
+      "questions": [
+        "小怪全灭后怎样只生成一次首领？",
+        "召唤物能跟施法者同队吗？"
+      ],
+      "keywords": [
+        "召唤",
+        "增援",
+        "小怪",
+        "首领",
+        "波次",
+        "阵营",
+        "数量"
+      ],
+      "nodes": [
+        "252:20000",
+        "249:20000",
+        "250:20000"
+      ],
+      "actions": [
+        "skill.summonGraph",
+        "skill.summonRelay"
+      ],
+      "related": [
+        "team-combat",
+        "factions",
+        "deploy-creature"
+      ]
+    },
+    {
+      "id": "team-combat",
+      "title": "阵营对战与终局",
+      "topic": "玩法与结算",
+      "path": "entries/team-combat.md",
+      "summary": "将出场与主动撤退、倒下、超时、胜负区分为不同状态。",
+      "questions": [
+        "红队蓝队互打，怎样确定谁赢？",
+        "撤离也算胜利吗？"
+      ],
+      "keywords": [
+        "对战",
+        "阵营",
+        "胜负",
+        "离场",
+        "结算",
+        "决斗"
+      ],
+      "nodes": [
+        "249:20000",
+        "652:20000",
+        "656:20000",
+        "77:20000"
+      ],
+      "actions": [
+        "world.settle"
+      ],
+      "related": [
+        "battle-observation",
+        "factions",
+        "attack-feedback"
+      ]
+    },
+    {
+      "id": "teleport",
+      "title": "区分瞬移、平滑移动和跨关",
+      "topic": "移动与环境",
+      "path": "entries/teleport.md",
+      "summary": "同关换位置先验证目标坐标、安全地面和所属玩家。",
+      "questions": [
+        "传送以后怎么确认落点？",
+        "我想去另一个关卡再回来。"
+      ],
+      "keywords": [
+        "传送",
+        "瞬移",
+        "跨关",
+        "出口",
+        "落点",
+        "复活"
+      ],
+      "nodes": [
+        "288:20000",
+        "289:20000"
+      ],
+      "actions": [],
+      "related": [
+        "smooth-motion",
+        "world-bounds"
+      ]
+    },
+    {
+      "id": "terrain-grid",
+      "title": "读取地形格与高度",
+      "topic": "地形与布景",
+      "path": "entries/terrain-grid.md",
+      "summary": "先确认已有完整地形与变换，再区分默认值、缺字段和人工改过的格子。",
+      "questions": [
+        "缺少地形表能当平地吗？",
+        "格子编号怎么读？"
+      ],
+      "keywords": [
+        "格子",
+        "地形",
+        "坐标",
+        "索引",
+        "高度",
+        "水面"
+      ],
+      "nodes": [],
+      "actions": [
+        "terrain.paint",
+        "terrain.translate"
+      ],
+      "related": [
+        "coordinate-frames",
+        "shape-ground",
+        "baseline-shape"
+      ]
+    },
+    {
+      "id": "timed-status",
+      "title": "道具触发临时效果",
+      "topic": "造物与战斗",
+      "path": "entries/timed-status.md",
+      "summary": "先从实际使用成功的事件取得目标角色，再检查编辑器支持的状态效果。",
+      "questions": [
+        "吃东西后只让食用者加速十秒怎么做？",
+        "状态消失后如何恢复？"
+      ],
+      "keywords": [
+        "食用",
+        "加速",
+        "单位状态",
+        "持续时间",
+        "恢复",
+        "驱散"
+      ],
+      "nodes": [
+        "297:20000",
+        "299:20000",
+        "301:20000"
+      ],
+      "actions": [
+        "status.createTimed",
+        "combat.statusEffect"
+      ],
+      "related": [
+        "status-target",
+        "interaction-scope"
+      ]
+    },
+    {
+      "id": "tool-discovery",
+      "title": "从功能名找到可执行入口",
+      "topic": "检索与验证",
+      "path": "entries/tool-discovery.md",
+      "summary": "先用玩家的话查主题，再按精确操作名或节点键核对当前工具。",
+      "questions": [
+        "知道想做什么，如何找到合适脚本？",
+        "条目里写的操作能直接运行吗？"
+      ],
+      "keywords": [
+        "接口",
+        "名称",
+        "工具",
+        "查询",
+        "描述",
+        "参数"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "search-method",
+        "operation-guide",
+        "request-contract"
+      ]
+    },
+    {
+      "id": "trial-progress",
+      "title": "检查试玩进度来源",
+      "topic": "关卡与文件",
+      "path": "entries/trial-progress.md",
+      "summary": "先查当前模式、账号可用入口和试玩数据的选取方式。",
+      "questions": [
+        "重开后进度消失怎么办？",
+        "某项设置灰色不可用？"
+      ],
+      "keywords": [
+        "试玩数据",
+        "权益",
+        "功能等级",
+        "进度",
+        "重启"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "state-layers",
+        "persistent-state"
+      ]
+    },
+    {
+      "id": "trigger-effect",
+      "title": "触发区、能力和生命变化",
+      "topic": "造物与战斗",
+      "path": "entries/trigger-effect.md",
+      "summary": "先找具有空能力位置且可装触发组件的动态实体。",
+      "questions": [
+        "靠近治疗装置为什么不回血？",
+        "伤害值和面板不一样。"
+      ],
+      "keywords": [
+        "能力单元",
+        "攻击",
+        "治疗",
+        "触发区",
+        "生命",
+        "回调"
+      ],
+      "nodes": [
+        "92:20000",
+        "584:20000"
+      ],
+      "actions": [
+        "entity.ability",
+        "entity.triggerBox"
+      ],
+      "related": [
+        "timed-status",
+        "status-target"
+      ]
+    },
+    {
+      "id": "undo-state",
+      "title": "联动谜题与撤销",
+      "topic": "玩法与结算",
+      "path": "entries/undo-state.md",
+      "summary": "在一次有效操作开始前保存所有受影响状态和关卡阶段。",
+      "questions": [
+        "一个按钮改变多处，怎样悔棋？",
+        "重置后还能撤回上一局吗？"
+      ],
+      "keywords": [
+        "谜题",
+        "撤销",
+        "悔棋",
+        "复位",
+        "联动",
+        "状态"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "game-loop",
+        "interaction-scope"
+      ]
+    },
+    {
+      "id": "upgrade-check",
+      "title": "版本更换后的最小回归",
+      "topic": "检索与验证",
+      "path": "entries/upgrade-check.md",
+      "summary": "固定一份允许测试的基线，先按功能族选择有代表性的操作。",
+      "questions": [
+        "更新后要重新做全部验证吗？",
+        "怎么发现兼容性变化？"
+      ],
+      "keywords": [
+        "版本",
+        "更新",
+        "回归",
+        "兼容",
+        "对照"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "version-boundaries",
+        "playtest-plan"
+      ]
+    },
+    {
+      "id": "version-boundaries",
+      "title": "判断旧数据能否沿用",
+      "topic": "关卡与文件",
+      "path": "entries/version-boundaries.md",
+      "summary": "迁移前先区分容器版本、编辑模式和具体节点接口。",
+      "questions": [
+        "升级以后能用旧关卡吗？",
+        "同名节点是否兼容？"
+      ],
+      "keywords": [
+        "升级",
+        "兼容性",
+        "端口",
+        "迁移",
+        "图种"
+      ],
+      "nodes": [],
+      "actions": [],
+      "related": [
+        "upgrade-check",
+        "save-diff"
+      ]
+    },
+    {
+      "id": "world-bounds",
+      "title": "检查场景生效范围",
+      "topic": "地形与布景",
+      "path": "entries/world-bounds.md",
+      "summary": "确认范围数值表示全长还是半径，以及超出范围时是否停止运行。",
+      "questions": [
+        "边缘摆件没了是超界吗？",
+        "地图宽度怎么算？"
+      ],
+      "keywords": [
+        "范围",
+        "地图边缘",
+        "坐标",
+        "超界",
+        "场景"
+      ],
+      "nodes": [],
+      "actions": [
+        "level.extent"
+      ],
+      "related": [
+        "measure-clearance",
+        "reduce-terrain",
+        "scenery-visibility"
+      ]
+    }
+  ]
+}

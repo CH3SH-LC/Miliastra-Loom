@@ -1,0 +1,35 @@
+# Restrict the usual staging area to the published layout.
+/*
+!/.gitignore
+!/.gitattributes
+!/CHANGELOG.md
+!/CONTRIBUTING.md
+!/LICENSE
+!/README.md
+!/SECURITY.md
+!/qx.py
+!/catalog/
+!/dsh/
+!/knowledge/
+!/packaging/
+!/tools/
+!/workflow/
+
+# Keep local outputs and user-supplied data out of the repository.
+/dist/
+/workspace/
+*.gil
+*.gip
+*.log
+*.zip
+*.tar
+*.tgz
+*.bak
+*.tmp
+*.py[cod]
+__pycache__/
+node_modules/
+.env
+.env.*
+.DS_Store
+Thumbs.db

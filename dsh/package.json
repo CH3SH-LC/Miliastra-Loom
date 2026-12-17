@@ -1,0 +1,34 @@
+{
+  "name": "dsh-miliastra",
+  "version": "1.0.0",
+  "description": "千星奇域专用 DSH Agent 预设，提供中文知识检索、节点端口和操作参数查询。",
+  "type": "module",
+  "license": "MIT",
+  "author": "Miliastra Toolkit contributors",
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "check.mjs",
+    "new-project.mjs",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "resources",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

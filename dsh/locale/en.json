@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Miliastra Toolkit",
+    "description": "Adds a dedicated Chinese-language agent preset with local guides, node ports and action schemas. Authoring requires Python and a level copy in your workspace."
+  }
+}
