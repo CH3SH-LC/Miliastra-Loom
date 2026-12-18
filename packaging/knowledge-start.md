@@ -39,6 +39,6 @@ python -I -S -B -X utf8 knowledge/index.py find "商店无法打开" --limit 3
 - `export` 的 12 个动作生成 Lua 或 CSV，后续映射和导入需在编辑器中进行。
 - `reference` 的 12 个动作用于只读查询或计算，部分项目需要自备 JSON 或关卡副本。
 
-本包不含执行脚本和游戏资产。需要实际制作或计算时，请选择[完整工具包](https://github.com/CH3SH-LC/Miliastra-Toolkit/releases/tag/v1.0.0)，并先核对可执行列表。
+本包不含执行脚本和游戏资产。需要实际制作或计算时，请选择[完整工具包](https://github.com/CH3SH-LC/Miliastra-Loom/releases/tag/v1.0.0)，并先核对可执行列表。
 
 本项目与游戏发行方无隶属关系。游戏及第三方商标、资源、用户持有的关卡文件和第三方软件均不在本项目的 MIT 授权范围内。

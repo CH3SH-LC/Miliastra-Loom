@@ -1,8 +1,18 @@
-# Miliastra Toolkit · 千星奇域工具箱
+# 千星织机 · Miliastra Loom
 
-从一句玩法需求，查到适合的功能、输入条件和失败分支。需要动手时，在你自己的超限关卡副本上预演、另存和读回。
+**原神千星奇域 AI 关卡工坊**
 
-适合只想查一个操作的创作者、需要批量处理的开发者，以及使用 DSH 或其他 AI 助手的团队。直接阅读资料无需 Python。目录查询和制作脚本使用 Python 3.11 或更高版本的标准库，推荐 3.12 或更新版本。若只用 `knowledge/index.py` 检索指南，Python 3.10 即可。
+把一句话，织成能玩的奇域。
+
+> 我想把桥上的石板变成琴键。走过这座桥，就能弹一首曲子。
+>
+> 那两个人从桥的两头一起走，能不能合奏？
+
+有了想法，就可以开口。你准备一份自己的超限关卡副本，把想做的玩法告诉 AI。千星织机让 AI 查阅千星奇域知识库，找出需要的物件和节点，再用脚本把支持的改动写进新副本。你在编辑器里试玩，听听琴声会不会慢半拍，再告诉 AI 下一版想改什么。
+
+第一次做关卡，可以从 [DSH 专用预设](dsh/README.md)入手。使用其他 AI 助手，见[如何交给助手](#交给-ai-助手)。上面的琴桥是一则创意示例。具体能实现到哪一步，取决于副本里已有的资源和[接口支持范围](#接口能做什么)。
+
+直接阅读资料无需 Python。目录查询和制作脚本使用 Python 3.11 或更高版本的标准库，推荐 3.12 或更新版本。若只用 `knowledge/index.py` 检索指南，Python 3.10 即可。
 
 [查看知识库](knowledge/INDEX.md) · [制作工作方式](workflow/README.md) · [脚本指南](tools/README.md) · [DSH 插件](dsh/README.md) · [版本说明](CHANGELOG.md)
 
@@ -12,12 +22,12 @@
 
 | 你想做什么 | 获取方式 | 从哪里开始 |
 |---|---|---|
-| 查询并修改自己的关卡副本，或参与开发 | [完整项目](https://github.com/CH3SH-LC/Miliastra-Toolkit/releases/tag/v1.0.0) | 解压 `Miliastra-Toolkit-1.0.0.zip`，在根目录运行下方命令 |
-| 离线查资料、节点和参数 | [独立知识库](https://github.com/CH3SH-LC/Miliastra-Toolkit/releases/tag/knowledge-v1.0.0) | 打开 `knowledge/INDEX.md` 或运行 `qx.py` |
-| 把需求交给助手或团队 | [独立工作方式](https://github.com/CH3SH-LC/Miliastra-Toolkit/releases/tag/workflow-v1.0.0) | 打开包内 `README.md`，复制需求卡和委托词 |
-| 在 DSH 中使用专用智能体 | [DSH 插件与预设](https://github.com/CH3SH-LC/Miliastra-Toolkit/releases/tag/dsh-v1.0.0) | 按[安装说明](dsh/README.md)选择「千星奇域」预设 |
+| 查询并修改自己的关卡副本，或参与开发 | [完整项目](https://github.com/CH3SH-LC/Miliastra-Loom/releases/tag/v1.0.0) | 解压 `Miliastra-Toolkit-1.0.0.zip`，在根目录运行下方命令 |
+| 离线查资料、节点和参数 | [独立知识库](https://github.com/CH3SH-LC/Miliastra-Loom/releases/tag/knowledge-v1.0.0) | 打开 `knowledge/INDEX.md` 或运行 `qx.py` |
+| 把需求交给助手或团队 | [独立工作方式](https://github.com/CH3SH-LC/Miliastra-Loom/releases/tag/workflow-v1.0.0) | 打开包内 `README.md`，复制需求卡和委托词 |
+| 在 DSH 中使用专用智能体 | [DSH 插件与预设](https://github.com/CH3SH-LC/Miliastra-Loom/releases/tag/dsh-v1.0.0) | 按[安装说明](dsh/README.md)选择「千星奇域」预设 |
 
-独立发布页下方的 GitHub 自动源码链接都指向同一份仓库。只想安装某个组件时，选择名称含该组件的附件。下载后可对照同一版本提供的 SHA-256 核验文件。
+项目原名 Miliastra Toolkit。v1.0.0 的下载文件和 DSH 安装包沿用原名。独立发布页下方的 GitHub 自动源码链接都指向同一份仓库。只想安装某个组件时，选择名称含该组件的附件。下载后可对照同一版本提供的 SHA-256 核验文件。
 
 ## 五分钟上手
 
